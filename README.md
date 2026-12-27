@@ -123,22 +123,22 @@ The project focuses on practical front-end engineering concepts, including DOM m
 
 ## 🛠️ Technology Stack
 
-| Technology        | Purpose                                                 |
-| ----------------- | ------------------------------------------------------- |
-| HTML5             | Semantic structure and application layout               |
-| CSS3              | Responsive styling, animations, and UI design           |
-| JavaScript (ES6+) | Application logic and interactivity                     |
-| DOM Manipulation  | Dynamic UI updates and event handling                   |
-| LocalStorage      | Profiles, language, watchlist, and progress persistence |
+| Technology               | Purpose                                                      |
+| ------------------------ | ------------------------------------------------------------ |
+| HTML5                    | Semantic structure and application layout                    |
+| CSS3                     | Responsive styling, animations, and UI design                |
+| JavaScript (ES6+)        | Application logic and interactivity                          |
+| DOM Manipulation         | Dynamic UI updates and event handling                        |
+| LocalStorage             | Profiles, language, watchlist, and progress persistence      |
 | HTML5 Canvas & Web Audio | 10 unique animated movie trailers and procedural soundscapes |
-| HTML5 Video API   | Smart TV mockup video loop preview                      |
-| SVG               | Custom graphics and poster artwork                      |
-| Git & GitHub      | Version control and project hosting                     |
+| HTML5 Video API          | Smart TV mockup video loop preview                           |
+| SVG                      | Custom graphics and poster artwork                           |
+| Git & GitHub             | Version control and project hosting                          |
 
 ## 📂 Project Structure
 
 ```text
-netflix_clone/
+netflix_india_clone/
 │
 ├── index.html
 ├── style.css
