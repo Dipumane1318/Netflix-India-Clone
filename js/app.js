@@ -70,6 +70,9 @@
   let state = loadState();
   let activeDetailId = null;
   let activePlayerId = null;
+  let trailerPlayer = null;
+  let playerMuted = false;
+  let playerIdleTimer = null;
   let currentBillboardId = 'shadows-of-mumbai';
   let lastFocusedEl = null;
   let downloadTimer = null;
@@ -914,54 +917,113 @@
     return `${m}:${String(s).padStart(2, '0')}`;
   }
 
+  function getTrailerPlayer() {
+    if (!trailerPlayer && window.NETFLIX_TRAILERS) {
+      trailerPlayer = new window.NETFLIX_TRAILERS.TrailerPlayer($('#player-canvas'), {
+        onTimeUpdate: (t, dur) => {
+          $('#player-seek').value = String((t / dur) * 100);
+          $('#player-time').textContent = `${formatTime(t)} / ${formatTime(dur)}`;
+        },
+        onChapterChange: (chapter) => {
+          const badge = $('#player-chapter');
+          if (badge) badge.textContent = chapter || 'Preview';
+        },
+        onStateChange: (isPaused) => {
+          syncPlayerIcons(isPaused);
+        }
+      });
+    }
+    return trailerPlayer;
+  }
+
+  function resetPlayerIdleTimer() {
+    const overlay = $('#player-overlay');
+    if (!overlay) return;
+    overlay.classList.remove('idle');
+    clearTimeout(playerIdleTimer);
+    const tp = trailerPlayer;
+    if (tp && !tp.paused) {
+      playerIdleTimer = setTimeout(() => {
+        if (trailerPlayer && !trailerPlayer.paused && !overlay.hidden) {
+          overlay.classList.add('idle');
+        }
+      }, 2800);
+    }
+  }
+
   function openPlayer(id, episodeLabel = '') {
     const item = getItemById(id);
     if (!item) return;
+    const tp = getTrailerPlayer();
+    if (!tp) return;
     activePlayerId = id;
     closeModal('detail-modal');
 
     const overlay = $('#player-overlay');
-    const video = $('#player-video');
     $('#player-title').textContent = item.title;
-    $('#player-subtitle').textContent = episodeLabel || `${item.type === 'series' ? 'Series Preview' : 'Official Preview'} • 4K HDR`;
+    $('#player-subtitle').textContent = episodeLabel
+      ? `${episodeLabel} • Unique Animated Preview`
+      : `${window.NETFLIX_TRAILERS.getBadge(item.id)} • 0:18`;
     $('#player-rating').textContent = item.rating;
     $('#player-poster-backdrop').style.backgroundImage = `url('${item.poster}')`;
 
     overlay.hidden = false;
     document.body.classList.add('modal-open');
 
-    video.currentTime = 0;
-    video.volume = parseFloat($('#player-volume').value || '0.8');
-    video.playbackRate = parseFloat($('#player-speed').value || '1');
-    video.play().catch(() => {});
-    syncPlayerIcons();
+    tp.setVolume(parseFloat($('#player-volume').value || '0.8'));
+    tp.setMuted(playerMuted);
+    tp.setSpeed(parseFloat($('#player-speed').value || '1'));
+    tp.load(item);
+    tp.play();
+    syncPlayerIcons(false);
+    resetPlayerIdleTimer();
   }
 
-  function closePlayer() {
-    const overlay = $('#player-overlay');
-    const video = $('#player-video');
-    if (overlay.hidden) return;
-    video.pause();
-    overlay.hidden = true;
-    document.body.classList.remove('modal-open');
+  function stepTrailer(delta) {
+    if (!activePlayerId) return;
+    const catalog = getProfileCatalog();
+    if (!catalog.length) return;
+    const idx = catalog.findIndex((i) => i.id === activePlayerId);
+    const next = catalog[(idx + delta + catalog.length) % catalog.length];
+    if (next) {
+      saveCurrentTrailerProgress();
+      openPlayer(next.id);
+      showToast(`Now previewing: ${next.title}`);
+    }
+  }
 
-    if (activePlayerId && video.duration > 0) {
-      const pct = Math.min(98, Math.max(12, Math.round((video.currentTime / video.duration) * 100)));
+  function saveCurrentTrailerProgress() {
+    if (activePlayerId && trailerPlayer && trailerPlayer.duration > 0) {
+      const pct = Math.min(98, Math.max(12, Math.round((trailerPlayer.currentTime / trailerPlayer.duration) * 100)));
       state.progress[activePlayerId] = pct;
       saveState();
       if (state.view === 'browse') renderBrowseCatalog();
     }
+  }
+
+  function closePlayer() {
+    const overlay = $('#player-overlay');
+    if (overlay.hidden) return;
+    clearTimeout(playerIdleTimer);
+    overlay.classList.remove('idle', 'paused');
+    saveCurrentTrailerProgress();
+    if (trailerPlayer) trailerPlayer.pause();
+    overlay.hidden = true;
+    document.body.classList.remove('modal-open');
+
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
     activePlayerId = null;
   }
 
-  function syncPlayerIcons() {
-    const video = $('#player-video');
-    $('#player-play-icon').innerHTML = video.paused ? PLAY_SVG : PAUSE_SVG;
-    $('#player-center-play').hidden = !video.paused;
-    $('#player-vol-icon').innerHTML = video.muted || video.volume === 0 ? VOL_OFF_SVG : VOL_ON_SVG;
+  function syncPlayerIcons(forcePaused) {
+    const paused = typeof forcePaused === 'boolean' ? forcePaused : (!trailerPlayer || trailerPlayer.paused);
+    $('#player-play-icon').innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
+    $('#player-center-play').hidden = !paused;
+    $('#player-overlay').classList.toggle('paused', paused);
+    const vol = parseFloat($('#player-volume').value || '0.8');
+    $('#player-vol-icon').innerHTML = playerMuted || vol === 0 ? VOL_OFF_SVG : VOL_ON_SVG;
   }
 
   function closeProfileDropdown() {
@@ -1375,46 +1437,60 @@
       });
     });
 
-    // Player Controls
-    const video = $('#player-video');
+    // Player Controls (Interactive Canvas + Web Audio Trailers)
     const togglePlay = () => {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
+      const tp = getTrailerPlayer();
+      if (!tp) return;
+      if (tp.paused) tp.play();
+      else tp.pause();
+      resetPlayerIdleTimer();
+    };
+    const toggleMute = () => {
+      playerMuted = !playerMuted;
+      if (trailerPlayer) trailerPlayer.setMuted(playerMuted);
       syncPlayerIcons();
+      resetPlayerIdleTimer();
     };
     $('#player-close-btn').addEventListener('click', closePlayer);
     $('#player-play-btn').addEventListener('click', togglePlay);
     $('#player-center-play').addEventListener('click', togglePlay);
-    video.addEventListener('click', togglePlay);
-    video.addEventListener('play', syncPlayerIcons);
-    video.addEventListener('pause', syncPlayerIcons);
-    video.addEventListener('timeupdate', () => {
-      if (!video.duration) return;
-      $('#player-seek').value = String((video.currentTime / video.duration) * 100);
-      $('#player-time').textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-    });
-    $('#player-seek').addEventListener('input', (e) => {
-      if (video.duration) {
-        video.currentTime = (parseFloat(e.target.value) / 100) * video.duration;
+    $('#player-prev-title-btn').addEventListener('click', () => stepTrailer(-1));
+    $('#player-next-title-btn').addEventListener('click', () => stepTrailer(1));
+    $('#player-ui').addEventListener('click', (e) => {
+      if (e.target.closest('.player-top-bar') || e.target.closest('.player-controls') || e.target.closest('button')) {
+        return;
       }
+      togglePlay();
+    });
+    $('#player-overlay').addEventListener('mousemove', resetPlayerIdleTimer, { passive: true });
+    $('#player-seek').addEventListener('input', (e) => {
+      if (trailerPlayer) {
+        trailerPlayer.seek((parseFloat(e.target.value) / 100) * trailerPlayer.duration);
+      }
+      resetPlayerIdleTimer();
     });
     $('#player-rewind-btn').addEventListener('click', () => {
-      video.currentTime = Math.max(0, video.currentTime - 10);
+      if (trailerPlayer) trailerPlayer.seek(trailerPlayer.currentTime - 5);
+      resetPlayerIdleTimer();
     });
     $('#player-forward-btn').addEventListener('click', () => {
-      video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+      if (trailerPlayer) trailerPlayer.seek(trailerPlayer.currentTime + 5);
+      resetPlayerIdleTimer();
     });
-    $('#player-mute-btn').addEventListener('click', () => {
-      video.muted = !video.muted;
-      syncPlayerIcons();
-    });
+    $('#player-mute-btn').addEventListener('click', toggleMute);
     $('#player-volume').addEventListener('input', (e) => {
-      video.volume = parseFloat(e.target.value);
-      video.muted = video.volume === 0;
+      const vol = parseFloat(e.target.value);
+      playerMuted = vol === 0;
+      if (trailerPlayer) {
+        trailerPlayer.setVolume(vol);
+        trailerPlayer.setMuted(playerMuted);
+      }
       syncPlayerIcons();
+      resetPlayerIdleTimer();
     });
     $('#player-speed').addEventListener('change', (e) => {
-      video.playbackRate = parseFloat(e.target.value);
+      if (trailerPlayer) trailerPlayer.setSpeed(parseFloat(e.target.value));
+      resetPlayerIdleTimer();
     });
     $('#player-fullscreen-btn').addEventListener('click', () => {
       const overlay = $('#player-overlay');
@@ -1441,12 +1517,17 @@
           e.preventDefault();
           togglePlay();
         } else if (e.key.toLowerCase() === 'm') {
-          video.muted = !video.muted;
-          syncPlayerIcons();
+          toggleMute();
         } else if (e.key === 'ArrowLeft') {
-          video.currentTime = Math.max(0, video.currentTime - 10);
+          if (trailerPlayer) trailerPlayer.seek(trailerPlayer.currentTime - 5);
+          resetPlayerIdleTimer();
         } else if (e.key === 'ArrowRight') {
-          video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+          if (trailerPlayer) trailerPlayer.seek(trailerPlayer.currentTime + 5);
+          resetPlayerIdleTimer();
+        } else if (e.key.toLowerCase() === 'n') {
+          stepTrailer(1);
+        } else if (e.key.toLowerCase() === 'p') {
+          stepTrailer(-1);
         }
       }
     });
