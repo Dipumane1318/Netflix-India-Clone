@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Netflix Clone — Interactive 10-Movie Cinematic Trailer Engine
+   CineFlix Demo — Interactive 10-Movie Cinematic Trailer Engine
    HTML5 Canvas 2D + Procedural Web Audio API Soundscapes
    Zero API keys • Zero external media • 10 completely unique trailers (18s)
    ========================================================================== */
@@ -1310,7 +1310,7 @@
         ctx.globalAlpha = a;
         ctx.fillStyle = '#e50914';
         ctx.font = '900 42px "Bebas Neue", Inter, sans-serif';
-        ctx.fillText('N', CW / 2 - 122, CH / 2 - 18);
+        ctx.fillText('C', CW / 2 - 122, CH / 2 - 18);
         ctx.fillStyle = '#ffffff';
         ctx.font = '700 22px Inter, sans-serif';
         ctx.fillText(item.type === 'series' ? 'ORIGINAL SERIES' : 'ORIGINAL FILM', CW / 2 + 16, CH / 2 - 18);
@@ -1406,7 +1406,7 @@
     }
   }
 
-  window.NETFLIX_TRAILERS = {
+  window.CINEFLIX_TRAILERS = {
     DURATION,
     TrailerPlayer,
     hasTrailer: (id) => Boolean(TRAILER_CONFIGS[id]),

@@ -1,32 +1,33 @@
 /* ==========================================================================
-   Netflix India — Interactive Application Logic (Vanilla ES6+)
+   CineFlix India (Portfolio Demo) — Interactive Application Logic
+   Pure Vanilla ES6+ • Zero Backend • Zero Passwords / Zero Data Collection
    Handles: i18n, Trending Carousel & Filters, Plans & Billing, FAQ Accordion,
-   Email Validation, Auth & Multi-Step Sign Up, Profiles, Full Browse App,
-   Live Search, My List & Progress Persistence, Modals & Video Player.
+   Zero-Password Demo Launcher, Profiles, Full Browse App, Live Search,
+   My List & Progress Persistence, Modals & 10 Unique Canvas/Web Audio Trailers.
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'netflix_india_clone_v2';
-  const I18N = window.NETFLIX_I18N;
-  const DATA = window.NETFLIX_DATA;
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const STORAGE_KEY = 'cineflix_demo_v3';
+  const I18N = window.CINEFLIX_I18N;
+  const DATA = window.CINEFLIX_DATA;
+  const NAME_REGEX = /^[a-zA-Z0-9 ._-]{0,20}$/;
 
   const INFO_MODAL_COPY = {
-    FAQ: 'Browse our Frequently Asked Questions section above for instant answers on pricing, supported devices, cancellation, and Kids profiles.',
-    'Help Centre': 'Need assistance in this demo? Try switching languages (English, हिन्दी, मराठी), exploring the Browse App catalog, or signing in with the Demo Account button.',
-    'Media Centre': 'All visual artwork and original titles showcased in this portfolio build are custom local assets crafted specifically for zero broken links.',
-    'Investor Relations': 'This is a front-end portfolio showcase built with semantic HTML5, modern CSS3, and vanilla JavaScript to demonstrate streaming UI craftsmanship.',
+    FAQ: 'Browse our Frequently Asked Questions section above for instant answers about this educational streaming UI demo, plans, trailers, and Kids profiles.',
+    'Help Centre': 'Need help exploring this demo? Try switching languages (English, हिन्दी, मराठी), launching the Browse App, or clicking any movie to play its unique 18-second animated trailer.',
+    'Media Centre': 'All visual artwork, SVG wordmark, and original titles showcased in this portfolio build are custom local assets crafted specifically for zero broken links.',
+    'Investor Relations': 'This is an educational front-end portfolio showcase built with semantic HTML5, modern CSS3, and vanilla JavaScript.',
     Jobs: 'Want to inspect the code? Visit the project repository on GitHub to explore the modular architecture across index.html, style.css, and js/.',
     'Ways to Watch': 'This website is fully responsive and works seamlessly across smartphones, tablets, laptops, and widescreen desktop monitors.',
-    'Terms of Use': 'All content, accounts, plans, and playback inside this clone run locally in your browser via localStorage. No real payments or accounts exist.',
-    Privacy: 'Zero external tracking or backend data transmission. Preferences such as language, My List, profiles, and watch progress stay strictly in your browser.',
-    'Cookie Preferences': 'Only localStorage is used to remember your selected language, demo profile, My List titles, likes, and watch progress.',
-    'Corporate Information': 'Netflix India Interactive Clone — Upgraded from a static HTML/CSS template into a complete multi-view vanilla JavaScript experience.',
-    'Contact Us': 'Demo support line shown for design authenticity: 000-800-919-1694. For code feedback, open an issue on the GitHub repository.',
-    'Speed Test': 'All posters and preview video assets load locally with zero third-party image CDNs, delivering crisp instant rendering.',
-    'Legal Notices': 'Netflix brand name and logo asset belong to Netflix, Inc. This project is strictly an educational front-end portfolio clone.',
+    'Terms of Use': 'All content, demo profiles, plans, and animated playback run locally in your browser via localStorage. No real payments, accounts, or passwords exist.',
+    Privacy: 'Zero external tracking, zero forms sent to any server, and zero personal data collection. Preferences stay strictly in your browser.',
+    'Cookie Preferences': 'Only localStorage is used to remember your selected language, demo profile, My List titles, likes, and trailer preview progress.',
+    'Corporate Information': 'CineFlix India (Portfolio Demo) — An independent educational web development project built with HTML, CSS, and JavaScript.',
+    'Contact Us': 'This is a simulated front-end portfolio project with no live support phone number or backend. Share feedback on the GitHub repository.',
+    'Speed Test': 'All posters and interactive Canvas/Web Audio preview trailers load locally with zero third-party video CDNs.',
+    'Legal Notices': 'Independent educational UI demo. Not affiliated with, endorsed by, or connected to Netflix, Inc. Zero passwords or payments are collected.',
     Accessibility: 'Built with skip links, semantic landmarks, keyboard-friendly accordions, Escape-to-close modals, ARIA labels, and prefers-reduced-motion support.'
   };
 
@@ -441,7 +442,7 @@
       kidsBtn.addEventListener('click', () => {
         state.activeProfileId = 'kids';
         if (!state.user) {
-          state.user = { name: 'Guest', email: 'kids@netflixdemo.in', planId: 'standard' };
+          state.user = { name: 'Guest', planId: 'standard' };
         }
         state.browseTab = 'home';
         saveState();
@@ -452,7 +453,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     EMAIL VALIDATION HELPERS
+     DEMO DISPLAY NAME LAUNCHER (ZERO EMAIL / ZERO PASSWORD COLLECTION)
      ------------------------------------------------------------------------ */
   function attachEmailForm(formId, inputId, errorId) {
     const form = $(formId);
@@ -461,41 +462,29 @@
     if (!form || !input || !errorEl) return;
     const field = input.closest('.floating-field');
 
-    function validate(showEmpty = true) {
+    function validate() {
       const val = input.value.trim();
-      if (!val) {
-        field.classList.remove('valid');
-        field.classList.toggle('invalid', showEmpty);
-        errorEl.textContent = showEmpty ? t('emailErrorEmpty') : '';
-        return false;
-      }
-      if (!EMAIL_REGEX.test(val)) {
+      if (!NAME_REGEX.test(val)) {
         field.classList.remove('valid');
         field.classList.add('invalid');
         errorEl.textContent = t('emailErrorInvalid');
         return false;
       }
       field.classList.remove('invalid');
-      field.classList.add('valid');
+      field.classList.toggle('valid', val.length > 0);
       errorEl.textContent = '';
       return true;
     }
 
-    input.addEventListener('input', () => {
-      if (input.value.trim().length > 0) validate(false);
-      else {
-        field.classList.remove('valid', 'invalid');
-        errorEl.textContent = '';
-      }
-    });
+    input.addEventListener('input', validate);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!validate(true)) {
+      if (!validate()) {
         input.focus();
         return;
       }
-      openAuthModal('signup', input.value.trim());
+      openAuthModal('demo', input.value.trim());
     });
   }
 
@@ -863,26 +852,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     AUTH MODAL (SIGN IN & MULTI-STEP SIGN UP)
+     ZERO-PASSWORD DEMO ACCESS MODAL
      ------------------------------------------------------------------------ */
-  function openAuthModal(mode = 'signin', prefillEmail = '', prefillPlan = null) {
+  function openAuthModal(_mode = 'demo', prefillName = '', prefillPlan = null) {
     if (prefillPlan) state.selectedSignupPlan = prefillPlan;
-    const isSignup = mode === 'signup';
-    $('#auth-signin-pane').hidden = isSignup;
-    $('#auth-signup-pane').hidden = !isSignup;
-    $('#signin-error').textContent = '';
-    $('#signup-error').textContent = '';
-
-    if (isSignup) {
-      $('#signup-step-1').hidden = false;
-      $('#signup-step-2').hidden = true;
-      $('#signup-step-label').textContent = 'STEP 1 OF 2';
-      if (prefillEmail) $('#signup-email').value = prefillEmail;
-      renderSignupPlans();
-    } else if (prefillEmail) {
-      $('#signin-email').value = prefillEmail;
-    }
-
+    $('#demo-launch-error').textContent = '';
+    if (prefillName) $('#demo-name-input').value = prefillName;
+    else if (state.user && state.user.name) $('#demo-name-input').value = state.user.name;
+    renderSignupPlans();
     openModal('auth-modal');
   }
 
@@ -918,8 +895,8 @@
   }
 
   function getTrailerPlayer() {
-    if (!trailerPlayer && window.NETFLIX_TRAILERS) {
-      trailerPlayer = new window.NETFLIX_TRAILERS.TrailerPlayer($('#player-canvas'), {
+    if (!trailerPlayer && window.CINEFLIX_TRAILERS) {
+      trailerPlayer = new window.CINEFLIX_TRAILERS.TrailerPlayer($('#player-canvas'), {
         onTimeUpdate: (t, dur) => {
           $('#player-seek').value = String((t / dur) * 100);
           $('#player-time').textContent = `${formatTime(t)} / ${formatTime(dur)}`;
@@ -963,7 +940,7 @@
     $('#player-title').textContent = item.title;
     $('#player-subtitle').textContent = episodeLabel
       ? `${episodeLabel} • Unique Animated Preview`
-      : `${window.NETFLIX_TRAILERS.getBadge(item.id)} • 0:18`;
+      : `${window.CINEFLIX_TRAILERS.getBadge(item.id)} • 0:18`;
     $('#player-rating').textContent = item.rating;
     $('#player-poster-backdrop').style.backgroundImage = `url('${item.poster}')`;
 
@@ -1253,7 +1230,7 @@
       state.activeProfileId = tile.dataset.profileId;
       if (!state.user) {
         const p = getActiveProfile();
-        state.user = { name: p.name, email: 'demo@netflixindia.in', planId: 'standard' };
+        state.user = { name: p.name, planId: 'standard' };
       }
       state.browseTab = 'home';
       saveState();
@@ -1320,72 +1297,7 @@
       if (card) openDetailModal(card.dataset.relatedId);
     });
 
-    // Auth Modal Events
-    $('#switch-to-signup-btn').addEventListener('click', () => openAuthModal('signup', $('#signin-email').value.trim()));
-    $('#switch-to-signin-btn').addEventListener('click', () => openAuthModal('signin', $('#signup-email').value.trim()));
-
-    $('#signin-pw-toggle').addEventListener('click', () => {
-      const input = $('#signin-password');
-      const showing = input.type === 'text';
-      input.type = showing ? 'password' : 'text';
-      $('#signin-pw-toggle').textContent = showing ? 'Show' : 'Hide';
-    });
-
-    $('#fill-demo-btn').addEventListener('click', () => {
-      $('#signin-email').value = 'dipak@netflixdemo.in';
-      $('#signin-password').value = 'NetflixDemo@2026';
-      $('#signin-error').textContent = '';
-    });
-
-    $('#signin-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = $('#signin-email').value.trim();
-      const pw = $('#signin-password').value;
-      if (!EMAIL_REGEX.test(email)) {
-        $('#signin-error').textContent = t('emailErrorInvalid');
-        return;
-      }
-      if (pw.length < 4) {
-        $('#signin-error').textContent = 'Password must be at least 4 characters.';
-        return;
-      }
-      const nameGuess = email.split('@')[0].replace(/[._-]/g, ' ');
-      const displayName = nameGuess.charAt(0).toUpperCase() + nameGuess.slice(1);
-      state.user = { name: displayName, email, planId: state.user?.planId || 'standard' };
-      saveState();
-      closeModal('auth-modal');
-      switchView('profiles');
-      showToast(`Welcome back, ${displayName}!`, 'success');
-    });
-
-    $('#signup-next-btn').addEventListener('click', () => {
-      const name = $('#signup-name').value.trim();
-      const email = $('#signup-email').value.trim();
-      const pw = $('#signup-password').value;
-      if (name.length < 2) {
-        $('#signup-error').textContent = 'Please enter your name.';
-        return;
-      }
-      if (!EMAIL_REGEX.test(email)) {
-        $('#signup-error').textContent = t('emailErrorInvalid');
-        return;
-      }
-      if (pw.length < 6) {
-        $('#signup-error').textContent = 'Password must be at least 6 characters.';
-        return;
-      }
-      $('#signup-error').textContent = '';
-      $('#signup-step-1').hidden = true;
-      $('#signup-step-2').hidden = false;
-      $('#signup-step-label').textContent = 'STEP 2 OF 2';
-    });
-
-    $('#signup-back-btn').addEventListener('click', () => {
-      $('#signup-step-2').hidden = true;
-      $('#signup-step-1').hidden = false;
-      $('#signup-step-label').textContent = 'STEP 1 OF 2';
-    });
-
+    // Zero-Password Demo Launcher Modal Events
     $('#signup-plan-list').addEventListener('click', (e) => {
       const opt = e.target.closest('.signup-plan-option');
       if (!opt) return;
@@ -1393,15 +1305,27 @@
       renderSignupPlans();
     });
 
-    $('#signup-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = $('#signup-name').value.trim() || 'Member';
-      const email = $('#signup-email').value.trim();
-      state.user = { name, email, planId: state.selectedSignupPlan };
+    $('#fill-demo-btn').addEventListener('click', () => {
+      state.user = { name: 'Guest', planId: state.selectedSignupPlan };
       saveState();
       closeModal('auth-modal');
       switchView('profiles');
-      showToast(`Demo ${getPlanById(state.selectedSignupPlan).name} plan activated!`, 'success');
+      showToast('Launched Demo Mode as Guest', 'success');
+    });
+
+    $('#demo-launch-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawName = $('#demo-name-input').value.trim();
+      if (!NAME_REGEX.test(rawName)) {
+        $('#demo-launch-error').textContent = t('emailErrorInvalid');
+        return;
+      }
+      const displayName = rawName || 'Guest';
+      state.user = { name: displayName, planId: state.selectedSignupPlan };
+      saveState();
+      closeModal('auth-modal');
+      switchView('profiles');
+      showToast(`Demo ${getPlanById(state.selectedSignupPlan).name} mode ready for ${displayName}!`, 'success');
     });
 
     // Footer Modal & Action Links
@@ -1409,7 +1333,7 @@
       const actionLink = e.target.closest('[data-footer-action]');
       if (actionLink) {
         e.preventDefault();
-        if (actionLink.dataset.footerAction === 'signin') openAuthModal('signin');
+        if (actionLink.dataset.footerAction === 'signin') openAuthModal('demo');
         if (actionLink.dataset.footerAction === 'browse') switchView('profiles');
         return;
       }
@@ -1422,7 +1346,7 @@
         e.preventDefault();
         const key = modalLink.dataset.footerModal;
         $('#info-modal-title').textContent = key;
-        $('#info-modal-body').textContent = INFO_MODAL_COPY[key] || 'Simulated Netflix India portfolio feature.';
+        $('#info-modal-body').textContent = INFO_MODAL_COPY[key] || 'Simulated CineFlix India educational portfolio feature.';
         openModal('info-modal');
       }
     });

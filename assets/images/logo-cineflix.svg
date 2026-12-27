@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40" role="img" aria-label="CineFlix Demo">
+  <defs>
+    <linearGradient id="cfRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff2d3a"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="6" width="28" height="28" rx="7" fill="url(#cfRed)"/>
+  <polygon points="12,13 12,27 23,20" fill="#ffffff"/>
+  <text x="38" y="29" fill="url(#cfRed)" font-family="'Bebas Neue', 'Inter', Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="2">CINEFLIX</text>
+</svg>

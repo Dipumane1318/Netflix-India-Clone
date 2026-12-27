@@ -1,7 +1,7 @@
 # 🎬 Netflix India Clone | Interactive Streaming Platform
 
 <p align="center">
-  <img src="assets/images/logo%20netflix.svg" alt="Netflix Logo" width="180"/>
+  <img src="assets/images/logo-cineflix.svg" alt="CineFlix Demo Logo" width="220"/>
 </p>
 
 <p align="center">
@@ -51,13 +51,12 @@ The project focuses on practical front-end engineering concepts, including DOM m
 - Translated validation messages, pricing plans, and FAQs.
 - Language preference persists using LocalStorage.
 
-### 3. Interactive Sign-Up Experience
+### 3. Safe Zero-Password Demo Launcher
 
-- Real-time email validation.
-- Floating-label input fields.
-- Two-step simulated registration workflow.
-- Account setup and subscription plan selection.
-- Demo membership creation.
+- Always-visible educational portfolio disclaimer banner.
+- Optional display-name launcher (zero email/password collection).
+- Interactive demo plan picker (`Mobile`, `Basic`, `Standard`, `Premium`).
+- One-click **Enter Instantly as Guest** mode.
 
 ### 4. Trending Movies & TV Shows
 
@@ -155,7 +154,7 @@ netflix_clone/
 └── assets/
     ├── images/
     │   ├── bg.jpg
-    │   ├── logo netflix.svg
+    │   ├── logo-cineflix.svg
     │   └── posters/
     │       ├── poster-01
     │       ├── poster-02
@@ -178,13 +177,13 @@ netflix_clone/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Dipumane1318/Netflix-Clone.git
+git clone https://github.com/Dipumane1318/PROJECT-NETFLIX-CLONE.git
 ```
 
 **2. Open the project**
 
 ```bash
-cd Netflix-Clone
+cd PROJECT-NETFLIX-CLONE
 ```
 
 **3. Run the application**

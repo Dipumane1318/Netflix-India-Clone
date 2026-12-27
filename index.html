@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A polished, interactive Netflix India clone built with semantic HTML5, modern CSS3, and vanilla JavaScript. Features multi-language support, Trending Top 10 carousel, plan comparison, FAQ accordion, Sign In & Sign Up flow, profile switcher, live search, My List persistence, and an interactive preview player." />
+  <meta name="description" content="CineFlix India (Educational Portfolio Demo) — An interactive streaming UI built with semantic HTML5, modern CSS3, and vanilla JavaScript. Not affiliated with Netflix; zero real accounts, passwords, or payments collected." />
   <meta name="theme-color" content="#e50914" />
-  <meta property="og:title" content="Netflix India – Interactive Streaming Clone" />
-  <meta property="og:description" content="Modern Netflix India landing page and interactive streaming app demo built with HTML, CSS & JavaScript." />
+  <meta property="og:title" content="CineFlix India (Portfolio Demo) – Interactive Streaming UI" />
+  <meta property="og:description" content="Educational streaming UI portfolio demo built with HTML, CSS & JavaScript. Zero login or data collection." />
   <meta property="og:type" content="website" />
-  <title>Netflix India – Watch TV Shows Online, Watch Movies Online</title>
+  <title>CineFlix India (Portfolio Demo) – Interactive Streaming UI</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,14 +22,19 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- ALWAYS-VISIBLE EDUCATIONAL PORTFOLIO DISCLAIMER -->
+  <div class="demo-banner" id="demo-banner" role="note" data-i18n="demoBanner">
+    Educational Portfolio Demo — Not affiliated with Netflix. No real login, passwords, or payments are collected.
+  </div>
+
   <!-- ====================================================================
        GLOBAL STICKY NAVIGATION
        ==================================================================== -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <div class="header-left">
-        <a href="#" class="brand-logo" id="brand-logo" aria-label="Netflix Home">
-          <img src="assets/images/logo netflix.svg" alt="Netflix" />
+        <a href="#" class="brand-logo" id="brand-logo" aria-label="CineFlix Demo Home">
+          <img src="assets/images/logo-cineflix.svg" alt="CineFlix Demo" />
         </a>
 
         <!-- Browse-mode primary nav tabs -->
@@ -77,8 +82,8 @@
         <!-- Toggle Landing <-> Browse App -->
         <button type="button" class="btn btn-ghost-nav" id="toggle-browse-btn" data-i18n="navBrowse">Browse App</button>
 
-        <!-- Sign In button (signed out) -->
-        <button type="button" class="btn btn-red btn-sm" id="header-signin-btn" data-i18n="navSignIn">Sign In</button>
+        <!-- Launch Demo button (no real login) -->
+        <button type="button" class="btn btn-red btn-sm" id="header-signin-btn" data-i18n="navSignIn">Start Demo</button>
 
         <!-- Active profile dropdown (signed in / browse mode) -->
         <div class="profile-menu-wrap" id="profile-menu-wrap" hidden>
@@ -111,23 +116,23 @@
          ================================================================== -->
     <div id="landing-view" class="view active">
       <!-- HERO SECTION -->
-      <section class="hero-section" aria-label="Welcome to Netflix India">
+      <section class="hero-section" aria-label="Welcome to CineFlix India Portfolio Demo">
         <div class="hero-bg" aria-hidden="true"></div>
         <div class="hero-overlay" aria-hidden="true"></div>
 
         <div class="hero-content">
-          <span class="hero-badge" data-i18n="heroBadge">INDIA • PLANS FROM ₹149</span>
+          <span class="hero-badge" data-i18n="heroBadge">PORTFOLIO DEMO • PLANS FROM ₹149 (SIMULATED)</span>
           <h1 class="hero-title" data-i18n="heroTitle">Unlimited movies, TV shows and more</h1>
-          <p class="hero-subtitle" data-i18n="heroSubtitle">Starts at ₹149. Cancel at any time.</p>
-          <p class="hero-prompt" data-i18n="heroPrompt">Ready to watch? Enter your email to create or restart your membership.</p>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Simulated plans from ₹149. 100% free interactive demo.</p>
+          <p class="hero-prompt" data-i18n="heroPrompt">Ready to explore? Enter a display name (optional) and pick a plan to launch the demo.</p>
 
           <form class="email-cta-form" id="hero-email-form" novalidate>
             <div class="floating-field">
-              <input type="email" id="hero-email-input" placeholder=" " autocomplete="email" aria-describedby="hero-email-error" required />
-              <label for="hero-email-input" data-i18n="emailPlaceholder">Email address</label>
+              <input type="text" id="hero-email-input" maxlength="20" placeholder=" " autocomplete="off" aria-describedby="hero-email-error" />
+              <label for="hero-email-input" data-i18n="emailPlaceholder">Display name (optional)</label>
             </div>
             <button type="submit" class="btn btn-red btn-lg">
-              <span data-i18n="getStarted">Get Started</span>
+              <span data-i18n="getStarted">Launch Demo</span>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -144,7 +149,7 @@
           </button>
         </div>
 
-        <!-- Iconic Netflix curved glow arc separator -->
+        <!-- Iconic curved glow arc separator -->
         <div class="curve-divider" aria-hidden="true">
           <div class="curve-arc"></div>
         </div>
@@ -277,7 +282,7 @@
           <!-- 1. TV Showcase -->
           <div class="showcase-row reveal">
             <div class="showcase-copy">
-              <span class="eyebrow" data-i18n="showcaseLabel">EXPERIENCE NETFLIX</span>
+              <span class="eyebrow" data-i18n="showcaseLabel">EXPERIENCE CINEFLIX DEMO</span>
               <h2 data-i18n="tvTitle">Enjoy on your TV</h2>
               <p data-i18n="tvDesc">Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more in crisp 4K Ultra HD.</p>
               <div class="showcase-controls">
@@ -291,7 +296,7 @@
                   <video id="showcase-tv-video" src="assets/video/Video.m4v" autoplay loop muted playsinline poster="assets/images/bg.jpg"></video>
                   <div class="tv-vignette"></div>
                   <div class="tv-osd">
-                    <span class="osd-badge">NETFLIX ORIGINAL</span>
+                    <span class="osd-badge">CINEFLIX ORIGINAL</span>
                     <strong>Shadows of Mumbai</strong>
                   </div>
                 </div>
@@ -425,16 +430,16 @@
           <h2 class="section-title text-center" id="faq-heading" data-i18n="faqTitle">Frequently Asked Questions</h2>
           <div class="faq-list" id="faq-list"></div>
 
-          <!-- BOTTOM EMAIL CTA -->
+          <!-- BOTTOM DEMO LAUNCH CTA -->
           <div class="bottom-cta">
-            <p class="hero-prompt" data-i18n="heroPrompt">Ready to watch? Enter your email to create or restart your membership.</p>
+            <p class="hero-prompt" data-i18n="heroPrompt">Ready to explore? Enter a display name (optional) and pick a plan to launch the demo.</p>
             <form class="email-cta-form" id="footer-email-form" novalidate>
               <div class="floating-field">
-                <input type="email" id="footer-email-input" placeholder=" " autocomplete="email" aria-describedby="footer-email-error" required />
-                <label for="footer-email-input" data-i18n="emailPlaceholder">Email address</label>
+                <input type="text" id="footer-email-input" maxlength="20" placeholder=" " autocomplete="off" aria-describedby="footer-email-error" />
+                <label for="footer-email-input" data-i18n="emailPlaceholder">Display name (optional)</label>
               </div>
               <button type="submit" class="btn btn-red btn-lg">
-                <span data-i18n="getStarted">Get Started</span>
+                <span data-i18n="getStarted">Launch Demo</span>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
@@ -481,7 +486,7 @@
         <div class="billboard-overlay"></div>
         <div class="billboard-content">
           <div class="billboard-meta-top">
-            <span class="n-badge">N</span>
+            <span class="n-badge">C</span>
             <span id="billboard-type-label">SERIES</span>
           </div>
           <h1 id="billboard-title">Shadows of Mumbai</h1>
@@ -525,7 +530,7 @@
   <footer class="site-footer" id="site-footer">
     <div class="container">
       <p class="footer-questions">
-        <span data-i18n="footerQuestions">Questions? Call 000-800-919-1694</span>
+        <span data-i18n="footerQuestions">Portfolio Demo • Simulated streaming UI (no live support or real accounts)</span>
       </p>
       <div class="footer-links-grid">
         <a href="#faq" data-footer-modal="FAQ">FAQ</a>
@@ -545,7 +550,7 @@
 
         <a href="#" data-footer-modal="Speed Test">Speed Test</a>
         <a href="#" data-footer-modal="Legal Notices">Legal Notices</a>
-        <a href="#trending" data-footer-action="browse">Only on Netflix</a>
+        <a href="#trending" data-footer-action="browse">Only on CineFlix</a>
         <a href="#" data-footer-modal="Accessibility">Accessibility</a>
       </div>
 
@@ -566,9 +571,9 @@
           </svg>
         </div>
 
-        <p class="footer-region" data-i18n="footerRegion">Netflix India</p>
+        <p class="footer-region" data-i18n="footerRegion">CineFlix India • Educational Demo</p>
       </div>
-      <p class="footer-disclaimer" data-i18n="footerDisclaimer">Portfolio demo built with HTML, CSS &amp; JavaScript. All titles, accounts, and playback are simulated locally in your browser.</p>
+      <p class="footer-disclaimer" data-i18n="footerDisclaimer">Independent educational portfolio demo built with HTML, CSS &amp; JavaScript. Not affiliated with Netflix. Zero passwords, emails, or payments are collected.</p>
     </div>
   </footer>
 
@@ -584,7 +589,7 @@
         <div class="detail-hero-overlay"></div>
         <div class="detail-hero-info">
           <div class="billboard-meta-top">
-            <span class="n-badge">N</span>
+            <span class="n-badge">C</span>
             <span id="detail-type-label">MOVIE</span>
           </div>
           <h2 id="detail-title">Title</h2>
@@ -639,79 +644,28 @@
   </div>
 
   <!-- ====================================================================
-       MODAL: AUTH (SIGN IN / MULTI-STEP SIGN UP)
+       MODAL: INTERACTIVE DEMO LAUNCHER (ZERO PASSWORDS / ZERO DATA COLLECTION)
        ==================================================================== -->
   <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
     <div class="modal-panel auth-panel">
       <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="Close modal">&times;</button>
 
-      <!-- SIGN IN TAB -->
-      <div id="auth-signin-pane">
-        <h2 id="auth-modal-title" data-i18n="signInTitle">Sign In</h2>
-        <p class="auth-sub" data-i18n="signInSub">Enter any email and password to explore the interactive demo app.</p>
+      <div id="auth-demo-pane">
+        <div class="step-indicator">PORTFOLIO DEMO • NO LOGIN REQUIRED</div>
+        <h2 id="auth-modal-title" data-i18n="signInTitle">Launch Interactive Demo</h2>
+        <p class="auth-sub" data-i18n="signInSub">Pick an optional display name and demo plan — no email or password required.</p>
 
-        <form id="signin-form" novalidate>
+        <form id="demo-launch-form" novalidate>
           <div class="floating-field dark">
-            <input type="email" id="signin-email" placeholder=" " autocomplete="email" required />
-            <label for="signin-email" data-i18n="emailPlaceholder">Email address</label>
+            <input type="text" id="demo-name-input" maxlength="20" placeholder=" " autocomplete="off" />
+            <label for="demo-name-input" data-i18n="signInPasswordPlaceholder">Display name</label>
           </div>
-          <div class="floating-field dark password-wrap">
-            <input type="password" id="signin-password" placeholder=" " autocomplete="current-password" required />
-            <label for="signin-password" data-i18n="signInPasswordPlaceholder">Password</label>
-            <button type="button" class="pw-toggle" id="signin-pw-toggle" aria-label="Show password">Show</button>
-          </div>
-          <p class="field-error" id="signin-error" role="alert"></p>
-          <button type="submit" class="btn btn-red btn-block" data-i18n="navSignIn">Sign In</button>
+          <p class="field-error" id="demo-launch-error" role="alert"></p>
+          <div class="signup-plan-list" id="signup-plan-list"></div>
+          <button type="submit" class="btn btn-red btn-block" data-i18n="navSignIn">Start Demo</button>
           <div class="auth-divider"><span>OR</span></div>
-          <button type="button" class="btn btn-glass btn-block" id="fill-demo-btn" data-i18n="signInFillDemo">Fill Demo Account</button>
-
-          <div class="auth-options">
-            <label class="checkbox-label">
-              <input type="checkbox" id="signin-remember" checked />
-              <span data-i18n="signInRemember">Remember me</span>
-            </label>
-            <button type="button" class="link-btn" id="switch-to-signup-btn" data-i18n="signInUpNow">Sign up now.</button>
-          </div>
-          <p class="auth-demo-note" data-i18n="signInDemoNote">Quick access: sign in instantly with demo credentials — no backend required.</p>
-        </form>
-      </div>
-
-      <!-- MULTI-STEP SIGN UP FLOW -->
-      <div id="auth-signup-pane" hidden>
-        <div class="step-indicator" id="signup-step-label">STEP 1 OF 2</div>
-        <h2>Finish setting up your account</h2>
-        <p class="auth-sub">Select a password and plan to launch your personalized Netflix India demo.</p>
-
-        <form id="signup-form" novalidate>
-          <div id="signup-step-1">
-            <div class="floating-field dark">
-              <input type="text" id="signup-name" placeholder=" " required />
-              <label for="signup-name">Full Name</label>
-            </div>
-            <div class="floating-field dark">
-              <input type="email" id="signup-email" placeholder=" " required />
-              <label for="signup-email">Email address</label>
-            </div>
-            <div class="floating-field dark">
-              <input type="password" id="signup-password" placeholder=" " minlength="6" required />
-              <label for="signup-password">Create a password (min 6 chars)</label>
-            </div>
-            <p class="field-error" id="signup-error" role="alert"></p>
-            <button type="button" class="btn btn-red btn-block" id="signup-next-btn">Next: Choose Plan</button>
-          </div>
-
-          <div id="signup-step-2" hidden>
-            <div class="signup-plan-list" id="signup-plan-list"></div>
-            <div class="signup-step-actions">
-              <button type="button" class="btn btn-glass" id="signup-back-btn">Back</button>
-              <button type="submit" class="btn btn-red">Start Demo Membership</button>
-            </div>
-          </div>
-
-          <div class="auth-options">
-            <span>Already have an account?</span>
-            <button type="button" class="link-btn" id="switch-to-signin-btn">Sign in.</button>
-          </div>
+          <button type="button" class="btn btn-glass btn-block" id="fill-demo-btn" data-i18n="signInFillDemo">Enter Instantly as Guest</button>
+          <p class="auth-demo-note" data-i18n="signInDemoNote">Local browser simulation only — no personal data leaves your device.</p>
         </form>
       </div>
     </div>

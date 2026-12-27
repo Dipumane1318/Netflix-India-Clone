@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Netflix India — Modern Interactive Clone Stylesheet
+   CineFlix India (Portfolio Demo) — Modern Interactive Stylesheet
    Pure CSS3 • Responsive • Accessible • Zero Frameworks
    ========================================================================== */
 
@@ -27,6 +27,7 @@
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.72);
   --shadow-glow: 0 0 42px rgba(229, 9, 20, 0.3);
   --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --banner-h: 34px;
   --header-h: 76px;
 }
 
@@ -230,11 +231,34 @@ a {
 }
 
 /* ==========================================================================
+   EDUCATIONAL PORTFOLIO DEMO BANNER (always visible)
+   ========================================================================== */
+.demo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: var(--banner-h);
+  z-index: 600;
+  background: linear-gradient(90deg, #1b0b0e 0%, #2a0c12 50%, #1b0b0e 100%);
+  border-bottom: 1px solid rgba(229, 9, 20, 0.42);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 14px;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
    HEADER / NAVIGATION
    ========================================================================== */
 .site-header {
   position: fixed;
-  top: 0;
+  top: var(--banner-h);
   left: 0;
   right: 0;
   height: var(--header-h);
@@ -267,7 +291,7 @@ a {
 }
 
 .brand-logo img {
-  width: 132px;
+  width: 162px;
   height: auto;
   transition: transform 180ms ease;
 }
@@ -486,7 +510,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 120px 24px 110px;
+  padding: 152px 24px 110px;
   overflow: hidden;
   background: #000;
 }
@@ -1818,7 +1842,7 @@ a {
   display: none;
   gap: 8px;
   overflow-x: auto;
-  padding: 86px 4% 12px;
+  padding: 120px 4% 12px;
   background: #0a0a0e;
   scrollbar-width: none;
 }
@@ -2654,7 +2678,10 @@ a {
     width: calc(100% - 28px);
   }
   .brand-logo img {
-    width: 96px;
+    width: 118px;
+  }
+  .demo-banner {
+    font-size: 0.68rem;
   }
   .btn-ghost-nav {
     padding: 7px 10px;

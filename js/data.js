@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Netflix Clone — Curated Catalog, Plans, Profiles & Device Showcase Data
+   CineFlix India (Portfolio Demo) — Curated Catalog, Plans & Profiles Data
    ========================================================================== */
 
-window.NETFLIX_DATA = {
+window.CINEFLIX_DATA = {
   catalog: [
     {
       id: 'shadows-of-mumbai',
