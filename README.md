@@ -18,6 +18,10 @@
   <img src="https://img.shields.io/badge/GitHub-Pages-222222?style=for-the-badge&logo=github" alt="GitHub Pages"/>
 </p>
 
+<p align="center">
+  <a href="https://netflix-india-clone.onrender.com"><strong>🌐 Live Demo: https://netflix-india-clone.onrender.com</strong></a>
+</p>
+
 ---
 
 ## 📌 Project Overview
@@ -28,6 +32,7 @@ The application includes a cinematic landing page, interactive content catalog, 
 
 The project focuses on practical front-end engineering concepts, including DOM manipulation, JavaScript application logic, responsive UI development, browser storage, event handling, and reusable components.
 
+**Live Demo:** [https://netflix-india-clone.onrender.com](https://netflix-india-clone.onrender.com)  
 **Project Type:** Front-End Development  
 **Development Approach:** Pure HTML, CSS, and JavaScript  
 **Architecture:** Client-Side Application  
@@ -177,13 +182,13 @@ netflix_india_clone/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Dipumane1318/PROJECT-NETFLIX-CLONE.git
+git clone https://github.com/Dipumane1318/Netflix-India-Clone.git
 ```
 
 **2. Open the project**
 
 ```bash
-cd PROJECT-NETFLIX-CLONE
+cd Netflix-India-Clone
 ```
 
 **3. Run the application**
