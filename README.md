@@ -19,7 +19,8 @@
 </p>
 
 <p align="center">
-  <a href="https://netflix-india-clone.onrender.com"><strong>🌐 Live Demo: https://netflix-india-clone.onrender.com</strong></a>
+  🌐 Live Demo:
+  <a href="https://netflix-india-clone.onrender.com"> <strong>https://netflix-india-clone.onrender.com</strong></a>
 </p>
 
 ---
